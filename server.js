@@ -25,6 +25,16 @@ app.post('/api/counter', (req, res) => {
   res.json({ counter: value + 1 });
 });
 
+// API endpoint for feedback
+app.post('/api/feedback', (req, res) => {
+  const feedback = req.body.feedback || '';
+  if (feedback.trim()) {
+    res.json({ success: true, message: 'Feedback received successfully' });
+  } else {
+    res.status(400).json({ success: false, message: 'Feedback cannot be empty' });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
